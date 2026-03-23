@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+
+:root {
+  /* Landing */
+  --ivory:#faf8f3;       --cream:#f3ede0;       --parchment:#e9e0cc;
+  --warm-white:#fffdf8;  --ink:#18180f;          --ink2:#2a2a18;
+  --ink-light:#4a4838;   --forest:#1b6b3a;       --forest2:#238a4c;
+  --leaf:#2db862;        --moss:#c8e6d0;          --crimson:#bf1b1b;
+  --crimson2:#dc2626;    --crimson-pale:#fce8e8;  --gold:#b87d0c;
+  --gold2:#d4940f;       --gold-pale:#fdf3dc;
+  --shadow-sm:rgba(24,24,15,0.08); --shadow-md:rgba(24,24,15,0.14); --shadow-lg:rgba(24,24,15,0.22);
+  --l-muted:#6e6854;     --l-border:rgba(24,24,15,0.1);
+  /* Dashboard */
+  --neon:#00f5c4; --violet:#7c3aed; --hot:#f72585; --orange:#ff6b35;
+  --dark:#060612; --dark2:#0d0d1f;
+  --card:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.09);
+  --text:#e8e8f0; --muted:#8888aa;
+}
+
+html { scroll-behavior:smooth; }
+body { background:var(--dark); color:var(--text); font-family:'DM Sans',sans-serif; overflow-x:hidden; cursor:none; }
+#root { min-height:100vh; }
+
+.cursor      { width:9px; height:9px; background:var(--crimson); border-radius:50%; position:fixed; pointer-events:none; z-index:99999; mix-blend-mode:multiply; }
+.cursor-ring { width:32px; height:32px; border:1.5px solid var(--forest); border-radius:50%; position:fixed; pointer-events:none; z-index:99998; mix-blend-mode:multiply; opacity:0.5; transition:transform 0.25s ease; }
+
+::-webkit-scrollbar       { width:4px; }
+::-webkit-scrollbar-track { background:var(--cream); }
+::-webkit-scrollbar-thumb { background:var(--forest); border-radius:2px; }
+
+@keyframes fadeUp    { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes dotPulse  { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(1.5)} }
+@keyframes ping      { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+@keyframes pingRing  { 0%{transform:scale(1);opacity:0.8} 100%{transform:scale(2.5);opacity:0} }
+@keyframes shimmer   { 0%{left:-100%} 100%{left:200%} }
+
+.shimmer { position:relative; overflow:hidden; }
+.shimmer::after { content:''; position:absolute; top:0; left:-100%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.03),transparent); animation:shimmer 3s ease-in-out infinite; }
